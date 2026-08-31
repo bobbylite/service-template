@@ -1,0 +1,115 @@
+.app-shell {
+  container-type: inline-size;
+  container-name: app-shell;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+  background: var(--surface-canvas);
+}
+
+.app-shell__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 220px;
+  padding: 0.75rem;
+  background: var(--surface-raised);
+  border-right: 1px solid var(--border-default);
+  transition: width var(--transition-base) var(--easing-standard);
+}
+
+.app-shell[data-collapsed] .app-shell__sidebar {
+  width: 56px;
+}
+
+.app-shell[data-collapsed] .app-shell__nav-label {
+  display: none;
+}
+
+.app-shell__collapse-toggle {
+  align-self: flex-end;
+  border: 1px solid var(--border-default);
+  background: var(--surface-inset);
+  color: var(--fg-muted);
+  border-radius: 6px;
+  width: 1.75rem;
+  height: 1.75rem;
+  cursor: pointer;
+}
+
+.app-shell__nav {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.app-shell__nav-link {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  color: var(--fg-default);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.app-shell__nav-link:hover {
+  background: var(--surface-inset);
+}
+
+.app-shell__nav-link--active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.app-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-shell__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--surface-raised);
+}
+
+.app-shell__topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-shell__user-menu {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.app-shell__content {
+  padding: 1.25rem;
+  flex: 1;
+}
+
+.app-shell__title {
+  font-size: 1.05rem;
+}
+
+/* Respond to the shell's own inline size, not the viewport — so the shell
+ * stays correct when embedded in a narrower host or resized panel. */
+@container app-shell (width < 640px) {
+  .app-shell__sidebar {
+    width: 56px;
+  }
+
+  .app-shell__nav-label {
+    display: none;
+  }
+
+  .app-shell__title {
+    font-size: 0.9rem;
+  }
+}
