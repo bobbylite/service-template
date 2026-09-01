@@ -1,0 +1,28 @@
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+}
+
+.theme-switch__option {
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast) var(--easing-standard);
+}
+
+.theme-switch__option:hover {
+  background: var(--surface-raised);
+}
+
+.theme-switch__option[data-active] {
+  background: var(--accent);
+  color: #fff;
+}

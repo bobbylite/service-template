@@ -1,0 +1,26 @@
+/* Minimal motion primitives for this increment: the sidebar collapse and
+ * theme-switch affordance. Heavier animated surfaces (chat, metrics gauges)
+ * are follow-up work — see the issue brief. */
+@layer base {
+  :root {
+    --transition-fast: 120ms;
+    --transition-base: 180ms;
+    --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --transition-fast: 0ms;
+      --transition-base: 0ms;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

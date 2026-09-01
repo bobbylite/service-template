@@ -1,0 +1,30 @@
+.admin-health-card {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin: 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+}
+
+.admin-health-card__row {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.admin-health-card__row dt {
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+}
+
+.admin-health-card__row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-health-card__row dd[data-status="ok"] {
+  color: var(--success);
+}

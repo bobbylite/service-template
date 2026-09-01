@@ -1,0 +1,37 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Surfaces */
+    --surface-canvas: light-dark(#ffffff, #0d1117);
+    --surface-raised: light-dark(#ffffff, #161b22);
+    --surface-inset: light-dark(#f6f8fa, #010409);
+
+    /* Text */
+    --fg-default: light-dark(#1f2328, #e6edf3);
+    --fg-muted: light-dark(#59636e, #8b949e);
+
+    /* Lines */
+    --border-default: light-dark(#d1d9e0, #30363d);
+
+    /* Semantic accents */
+    --accent: light-dark(#0969da, #2f81f7);
+    --success: light-dark(#1a7f37, #3fb950);
+    --danger: light-dark(#cf222e, #f85149);
+    --attention: light-dark(#9a6700, #d29922);
+    --done: light-dark(#8250df, #a371f7);
+  }
+
+  /* Theme selection is three-state: light / dark / system. "system" sets no
+   * attribute and lets color-scheme resolve from the OS; an explicit choice
+   * stamps data-theme on <html> and only ever overrides color-scheme here —
+   * never a color directly — so every token above still resolves through
+   * light-dark() with a single declaration. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

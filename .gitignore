@@ -8,6 +8,8 @@ dist/
 # Environments
 .venv/
 .env
+.env.*
+!.env.example
 
 # Tooling caches
 .pytest_cache/
@@ -15,3 +17,7 @@ dist/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Node / UI
+node_modules/
+*.local
