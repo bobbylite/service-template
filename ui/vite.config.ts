@@ -17,8 +17,21 @@ export default defineConfig(({ mode }) => {
     );
   }
 
+  // 127.0.0.1, not "localhost": uvicorn binds IPv4 only, and "localhost"
+  // can resolve to ::1 first, which fails to connect.
+  const backendTarget = env.VITE_DEV_PROXY_TARGET || "http://127.0.0.1:8000";
+
   return {
     plugins: [react()],
+    server: {
+      // Forward backend paths to the API so browser requests stay
+      // same-origin. Without this, /health hits Vite's SPA fallback and
+      // comes back as index.html with a 200.
+      proxy: {
+        "/health": { target: backendTarget, changeOrigin: true },
+        "/mcp": { target: backendTarget, changeOrigin: true },
+      },
+    },
     test: {
       environment: "jsdom",
       globals: true,
